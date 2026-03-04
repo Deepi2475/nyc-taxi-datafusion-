@@ -1,0 +1,9 @@
+# Ignore build folder 
+target/  
+
+# Ignore data files 
+*.parquet
+*.csv
+*.zip
+*.gz
+*.json 
