@@ -1,64 +1,94 @@
-# NYC Taxi 2025 Data Analysis (Rust + DataFusion)
+NYC Taxi Data Analysis using Rust & DataFusion
+     
+Project Overview 
 
-This project was built using Rust and Apache DataFusion to analyze NYC Yellow Taxi trip data for the year 2025.  
-The program reads multiple Parquet files and runs a few aggregations to understand trip patterns and payment behavior.
+This project builds a Rust application that analyzes NYC TLC Yellow Taxi trip data for the year 2025 using Apache DataFusion.
 
-## Dataset
+The program reads Parquet files and performs multiple aggregations using both the DataFusion DataFrame API and SQL queries. 
 
-The dataset comes from the NYC Taxi and Limousine Commission (TLC).
+What this project does
 
-Trip record data:
-https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+Reads NYC Yellow Taxi trip data for the full year 2025 from Parquet files.
 
-Data dictionary:
-https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf
+Loads all monthly files into DataFusion for analysis.
 
-For this project, I downloaded the **Yellow Taxi trip data for all months of 2025**.
+Performs aggregations using both DataFusion DataFrame API and SQL.
 
-These Parquet files are stored locally on my computer and are **not included in this repository** because the files are large.
+Prints readable results in the terminal showing taxi trip statistics. 
 
-Example location on my machine:
-C:\Users\LENOVO\OneDrive\Desktop\NYC_taxi_2025_data\Yellow_records 
+Dataset Source
 
+NYC TLC Yellow Taxi Trip Record Data
 
-## Running the project
+https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page 
 
-Before running the program, the location of the taxi data folder needs to be set as an environment variable.
+Data Dictionary
 
-In PowerShell:
-$env:TAXI_DATA_DIR="C:\Users\LENOVO\OneDrive\Desktop\NYC_taxi_2025_data\Yellow_records" 
+https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf 
 
+How to Download the Data
 
-Then run the program with:
-cargo run 
+Visit the NYC TLC dataset page:
+https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page 
 
+Download the Yellow Taxi Trip Records for January–December 2025.
 
-The program loads all Parquet files and prints the aggregation results in the terminal.
+Place the downloaded Parquet files in a local folder (for example):  
+data/
+yellow_tripdata_2025-01.parquet
+yellow_tripdata_2025-02.parquet
+...
+yellow_tripdata_2025-12.parquet 
 
-## Aggregations
+How to Run the Project
+Make sure Rust is installed. 
 
-Two main aggregations are implemented in this project.
+cargo run
 
-**Aggregation 1 – Trips and revenue by month**
+The program will:
 
-Trips are grouped by the pickup month using the `tpep_pickup_datetime` column.  
-For each month the program calculates:
+Load all 2025 taxi trip Parquet files
 
-- total number of trips
-- total revenue
-- average fare
+Execute the required aggregations
 
-**Aggregation 2 – Tip behavior by payment type**
+Print the results in the terminal 
 
-Trips are grouped by `payment_type`.  
-For each payment type the program calculates:
+Aggregations Performed
+Aggregation 1: Trips and Revenue by Month
 
-- trip count
-- average tip amount
-- tip rate (total tips divided by total amount) 
+Groups taxi trips by pickup month.
 
-## Example Output
+This aggregation computes:
 
-Example program output is shown below.
+Total number of trips per month
 
-![Program Output](screenshots/output.png) 
+Total revenue (sum of total_amount)
+
+Average fare (average of fare_amount)
+
+This helps understand seasonal patterns in taxi demand and revenue. 
+
+Aggregation 2: Tip Behavior by Payment Type
+
+Groups trips by payment type.
+
+This aggregation computes:
+
+Number of trips per payment method
+
+Average tip amount
+
+Tip rate (total tips divided by total revenue)
+
+This helps analyze how tipping behavior varies across payment methods. 
+
+Example Output
+
+Below is a screenshot of the terminal output after running the program. 
+
+Technologies Used
+Rust
+Apache DataFusion
+Parquet
+DataFusion SQL
+DataFusion DataFrame API 
