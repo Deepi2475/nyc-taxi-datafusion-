@@ -1,4 +1,7 @@
 NYC Taxi Data Analysis using Rust & DataFusion
+
+## Project Summary 
+This project analyzes NYC TLC Yellow Taxi trip records using Rust and Apache DataFusion to generate business insights related to revenue, passenger activity, and payment behavior. 
      
 Project Overview 
 
@@ -86,9 +89,19 @@ Example Output
 
 Below is a screenshot of the terminal output after running the program. 
 
-Technologies Used
+## Technologies Used
 Rust
 Apache DataFusion
 Parquet
 DataFusion SQL
 DataFusion DataFrame API 
+
+## Skills Demonstrated
+
+- Data Analysis
+- SQL Querying
+- Data Engineering
+- Big Data Processing
+- Apache DataFusion
+- Rust Programming
+- Data Aggregation 
